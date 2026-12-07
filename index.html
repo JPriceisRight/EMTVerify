@@ -30,12 +30,36 @@
     }
   </script>
   <style>
+    html { scroll-padding-bottom: 80px; color-scheme: dark; }
     body { background-color: #030508; color: #F3F4F6; }
     .glow-green { box-shadow: 0 0 28px rgba(0, 255, 157, 0.22); }
     .glow-cyan { box-shadow: 0 0 28px rgba(0, 229, 255, 0.18); }
     .grid-bg {
       background-image: radial-gradient(rgba(0, 229, 255, 0.12) 1px, transparent 1px);
       background-size: 28px 28px;
+    }
+
+    /* Native <dialog> Privacy Modal */
+    dialog.privacy-dialog {
+      background: #0F1623;
+      color: #F3F4F6;
+      border: 1px solid #00E5FF;
+      border-radius: 16px;
+      max-width: 600px;
+      width: calc(100% - 32px);
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 28px;
+      margin: auto;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.72);
+    }
+    dialog.privacy-dialog::backdrop {
+      background: rgba(3, 5, 8, 0.84);
+      backdrop-filter: blur(4px);
+    }
+    @media (max-width: 640px) {
+      html { scroll-padding-bottom: 96px; }
+      dialog.privacy-dialog { padding: 22px; }
     }
   </style>
 </head>
@@ -44,7 +68,7 @@
   <!-- Top Navigation: Balanced Left / Center / Right -->
   <header class="sticky top-0 z-50 border-b border-white/10 bg-void/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:px-6 sm:py-4">
-      <a href="https://emrverify.com" class="inline-flex shrink-0 items-center gap-1 rounded-lg border border-white/15 bg-surface px-2.5 py-1.5 font-mono text-[11px] font-semibold text-electricCyan transition hover:border-electricCyan sm:px-3 sm:text-xs">
+      <a href="https://emrverify.com" class="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#4E6C7A] bg-surface px-2.5 py-1.5 font-mono text-[11px] font-semibold text-electricCyan transition hover:border-electricCyan sm:px-3 sm:text-xs">
         ← EMRVerify.com
       </a>
 
@@ -91,7 +115,7 @@
         <a href="#estimator" class="w-full text-center rounded-xl bg-neonGreen px-6 py-3.5 text-sm font-extrabold text-void glow-green transition hover:brightness-110 sm:w-auto">
           Check Your Ambulance Bill →
         </a>
-        <a href="https://emrverify.com" class="w-full text-center rounded-xl border border-white/20 bg-surface px-6 py-3.5 text-sm font-semibold text-white transition hover:border-electricCyan hover:text-electricCyan sm:w-auto">
+        <a href="https://emrverify.com" class="w-full text-center rounded-xl border border-[#4E6C7A] bg-surface px-6 py-3.5 text-sm font-semibold text-white transition hover:border-electricCyan hover:text-electricCyan sm:w-auto">
           Got a Regular Medical Bill? Go to EMRVerify.com →
         </a>
       </div>
@@ -156,8 +180,8 @@
 
         <form id="auditForm" class="mt-6 space-y-4">
           <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400">Transport Level Billed</label>
-            <select id="serviceLevel" class="mt-1.5 w-full rounded-lg border border-white/15 bg-void px-3.5 py-2.5 text-sm text-white focus:border-neonGreen focus:outline-none">
+            <label for="serviceLevel" class="block text-xs font-semibold uppercase tracking-wider text-gray-300">Transport Level Billed</label>
+            <select id="serviceLevel" class="mt-1.5 w-full rounded-lg border border-[#4E6C7A] bg-void px-3.5 py-2.5 text-sm text-white focus:border-neonGreen focus:outline-none">
               <option value="bls">BLS Emergency (HCPCS A0429) — ~$650–$1,100 benchmark</option>
               <option value="als1" selected>ALS1 Emergency (HCPCS A0427) — ~$950–$1,550 benchmark</option>
               <option value="als2">ALS2 Specialty/Critical (HCPCS A0433) — ~$1,350–$2,100 benchmark</option>
@@ -166,17 +190,17 @@
 
           <div class="grid grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400">Total Billed ($)</label>
-              <input id="billedAmount" type="number" value="2450" min="100" step="50" class="mt-1.5 w-full rounded-lg border border-white/15 bg-void px-3.5 py-2.5 font-mono text-sm text-white focus:border-neonGreen focus:outline-none" />
+              <label for="billedAmount" class="block text-xs font-semibold uppercase tracking-wider text-gray-300">Total Billed ($)</label>
+              <input id="billedAmount" type="number" value="2450" min="100" step="50" class="mt-1.5 w-full rounded-lg border border-[#4E6C7A] bg-void px-3.5 py-2.5 font-mono text-sm text-white focus:border-neonGreen focus:outline-none" />
             </div>
             <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400">Loaded Miles (A0425)</label>
-              <input id="miles" type="number" value="8" min="1" max="200" class="mt-1.5 w-full rounded-lg border border-white/15 bg-void px-3.5 py-2.5 font-mono text-sm text-white focus:border-neonGreen focus:outline-none" />
+              <label for="miles" class="block text-xs font-semibold uppercase tracking-wider text-gray-300">Loaded Miles (A0425)</label>
+              <input id="miles" type="number" value="8" min="1" max="200" class="mt-1.5 w-full rounded-lg border border-[#4E6C7A] bg-void px-3.5 py-2.5 font-mono text-sm text-white focus:border-neonGreen focus:outline-none" />
             </div>
           </div>
 
           <div class="flex items-center gap-2.5 pt-1">
-            <input id="outOfNetwork" type="checkbox" checked class="h-4 w-4 rounded border-white/20 bg-void text-neonGreen focus:ring-neonGreen" />
+            <input id="outOfNetwork" type="checkbox" checked class="h-4 w-4 rounded border-[#4E6C7A] bg-void text-neonGreen focus:ring-neonGreen" />
             <label for="outOfNetwork" class="text-xs text-gray-300">911 emergency dispatch / Out-of-network balance bill</label>
           </div>
 
@@ -255,33 +279,95 @@
           </p>
         </div>
 
-        <form id="waitlistForm" name="emtverify-early-access" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="space-y-3 rounded-xl border border-white/10 bg-void/90 p-5">
+        <form id="waitlistForm" name="emtverify-early-access" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="space-y-3 rounded-xl border border-[#4E6C7A]/60 bg-void/90 p-5">
           <input type="hidden" name="form-name" value="emtverify-early-access" />
           <p class="hidden">
             <label>Don’t fill this out: <input name="bot-field" /></label>
           </p>
           <p class="text-sm font-bold text-white">Request Early Access</p>
-          <input id="waitlistEmail" type="email" name="email" required placeholder="you@domain.com" class="w-full rounded-lg border border-white/15 bg-surface px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:border-neonGreen focus:outline-none" />
+          <input id="waitlistEmail" type="email" name="email" required aria-label="Email address" placeholder="you@domain.com" class="w-full rounded-lg border border-[#4E6C7A] bg-surface px-3.5 py-2.5 text-sm text-white placeholder-gray-400 focus:border-neonGreen focus:outline-none" />
           <button id="waitlistBtn" type="submit" class="w-full rounded-lg bg-neonGreen py-2.5 text-sm font-extrabold text-void transition hover:brightness-110">
             Notify Me
           </button>
+          <p class="text-[11px] leading-relaxed text-gray-400">
+            Email only—do not submit bills or PHI here. Zero tracking cookies.
+          </p>
           <p id="waitlistStatus" class="hidden text-xs font-medium text-neonGreen"></p>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="border-t border-white/10 bg-void pt-10 pb-20 sm:pb-10">
-    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 text-xs text-gray-500 sm:flex-row sm:px-6">
+  <!-- Footer with 80px desktop / 96px mobile bottom clearance for Netlify badge -->
+  <footer class="border-t border-white/10 bg-void pt-10 pb-24 sm:pb-20">
+    <div class="mx-auto flex max-w-6xl flex-col justify-between gap-6 px-5 text-xs text-gray-400 sm:flex-row sm:items-start sm:px-6">
       <div>
-        <strong class="text-gray-300">EMTVerify</strong> · emtverify.com — A module of <a href="https://emrverify.com" class="text-electricCyan hover:underline">EMRVerify</a> · Price Royalty Publishing LLC d/b/a EMTVerify · Jeseka Price, Founder
+        <div class="leading-relaxed">
+          <strong class="text-white">EMTVerify</strong> · emtverify.com — A module of <a href="https://emrverify.com" class="text-electricCyan underline underline-offset-2 hover:text-neonGreen">EMRVerify</a> · A <a href="https://priceroyalty.io" target="_blank" rel="noopener" class="text-gray-200 underline underline-offset-2 hover:text-electricCyan">Price Royalty Publishing LLC</a> Health-Tech Initiative · Jeseka Price, Founder
+        </div>
+
+        <nav class="mt-4 flex flex-wrap items-center gap-2.5" aria-label="Price Royalty Health-Tech Ecosystem">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-electricCyan">Ecosystem</span>
+          <a href="https://emrverify.com" target="_blank" rel="noopener" class="inline-flex items-center rounded-full border border-[#4E6C7A] bg-surface px-3.5 py-2 text-xs font-semibold text-gray-100 transition hover:border-electricCyan hover:text-electricCyan focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electricCyan">EMRVerify</a>
+          <a href="https://denyverify.com" target="_blank" rel="noopener" class="inline-flex items-center rounded-full border border-[#4E6C7A] bg-surface px-3.5 py-2 text-xs font-semibold text-gray-100 transition hover:border-electricCyan hover:text-electricCyan focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electricCyan">DenyVerify</a>
+          <a href="https://denyverify.tech" target="_blank" rel="noopener" class="inline-flex items-center rounded-full border border-[#4E6C7A] bg-surface px-3.5 py-2 text-xs font-semibold text-gray-100 transition hover:border-electricCyan hover:text-electricCyan focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electricCyan">Live SNF Sandbox</a>
+        </nav>
+
+        <div class="mt-4 flex flex-wrap items-center gap-3 text-xs text-gray-400">
+          <span>Zero analytics or tracking cookies · Beta email only</span>
+          <button type="button" id="openPrivacy" class="inline-flex items-center rounded-full border border-[#2C8594] bg-surface px-3.5 py-2 text-xs font-semibold text-electricCyan transition hover:border-electricCyan hover:bg-electricCyan/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electricCyan">
+            Privacy Policy &amp; Zero-PHI Notice
+          </button>
+        </div>
+
+        <p class="mt-4 text-[11px] text-gray-500">
+          EMTVerify is an audit and education tool, not legal, medical, or insurance advice.
+        </p>
       </div>
-      <div>
-        U.S. Provisional Patent Application Nos. 64/126,699 &amp; 64/135,093
+
+      <div class="shrink-0 sm:text-right">
+        <span class="inline-block rounded bg-gray-100 px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-void">Patent Pending</span>
+        <div class="mt-2 font-mono text-[11px] text-gray-500">
+          U.S. Provisional Apps.<br>64/126,699 &amp; 64/135,093
+        </div>
       </div>
     </div>
   </footer>
+
+  <!-- Click-to-Open Native Privacy Policy Modal -->
+  <dialog class="privacy-dialog" id="privacyModal" aria-labelledby="privacy-title">
+    <div class="mb-4 flex items-start justify-between gap-4 border-b border-white/10 pb-3.5">
+      <div>
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-electricCyan">Privacy &amp; Data Handling</p>
+        <h2 id="privacy-title" class="mt-1 text-xl font-bold text-white">Privacy Policy &amp; Zero-PHI Notice</h2>
+      </div>
+      <button type="button" id="closePrivacy" aria-label="Close privacy policy" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#4E6C7A] text-xl leading-none text-gray-200 transition hover:border-electricCyan hover:text-electricCyan focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electricCyan">&times;</button>
+    </div>
+
+    <div class="space-y-3 text-sm leading-relaxed text-gray-300">
+      <p><strong class="text-white">Effective Date:</strong> December 2026 · Operated by <strong class="text-white">Price Royalty Publishing LLC</strong> (d/b/a EMTVerify &amp; EMRVerify, Houston, Texas).</p>
+
+      <div>
+        <h3 class="text-sm font-bold text-electricCyan">1. Zero Analytics, Pixels, or Tracking Cookies</h3>
+        <p class="mt-1">This website does not run Google Analytics, advertising pixels, behavioral trackers, or third-party marketing cookies. The Quick Ambulance Bill Flag Check runs privately in your browser and never transmits or stores your inputs.</p>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-bold text-electricCyan">2. Voluntary Beta Waitlist Email Only</h3>
+        <p class="mt-1">When you join the early-access waitlist (processed via Netlify Forms) or email us directly, we collect only the email address you voluntarily provide. We use it strictly to notify you when the EMTVerify beta opens and never sell, rent, or share it with marketers or data brokers.</p>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-bold text-electricCyan">3. Strict Zero-PHI Notice (Public Site)</h3>
+        <p class="mt-1">Do not submit patient names, dates of birth, ambulance bills, Patient Care Reports (PCRs), or any Protected Health Information (PHI) through this website or standard email. Audit document uploads occur only inside the dedicated secure beta workflow once launched.</p>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-bold text-electricCyan">4. Hosting &amp; Deletion Requests</h3>
+        <p class="mt-1">This site is delivered over HTTPS via Netlify. To unsubscribe or request immediate deletion of your email address, contact <a href="mailto:jeseka@emrverify.com" class="text-electricCyan underline">jeseka@emrverify.com</a>.</p>
+      </div>
+    </div>
+  </dialog>
 
   <script>
     // 1. Interactive Bill Flag Calculator
@@ -346,6 +432,22 @@
         waitlistBtn.textContent = 'Notify Me';
       }
     });
+
+    // 3. Native <dialog> Privacy Modal
+    const openBtn = document.getElementById('openPrivacy');
+    const closeBtn = document.getElementById('closePrivacy');
+    const modal = document.getElementById('privacyModal');
+    if (openBtn && closeBtn && modal && typeof modal.showModal === 'function') {
+      openBtn.addEventListener('click', () => modal.showModal());
+      closeBtn.addEventListener('click', () => modal.close());
+      modal.addEventListener('close', () => openBtn.focus());
+      modal.addEventListener('click', (e) => {
+        if (e.target !== modal) return;
+        const rect = modal.getBoundingClientRect();
+        const outside = e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom;
+        if (outside) modal.close();
+      });
+    }
   </script>
 </body>
 </html>
