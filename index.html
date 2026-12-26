@@ -8,7 +8,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
@@ -18,12 +18,13 @@
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            void: '#030508',
-            surface: '#0A0F18',
-            card: '#0F1623',
-            neonGreen: '#00FF9D',
-            electricCyan: '#00E5FF',
-            tiffany: '#40E0D0',
+            void: '#0B1517',
+            surface: '#0A2C2E',
+            card: '#0A2C2E',
+            ink: '#0A0F10',
+            pop: '#3BE5D2',
+            accent: '#0ABAB5',
+            amber: '#F5B800',
           }
         }
       }
@@ -31,19 +32,20 @@
   </script>
   <style>
     html { scroll-padding-bottom: 80px; color-scheme: dark; }
-    body { background-color: #030508; color: #F3F4F6; }
-    .glow-green { box-shadow: 0 0 28px rgba(0, 255, 157, 0.22); }
-    .glow-cyan { box-shadow: 0 0 28px rgba(0, 229, 255, 0.18); }
+    body { background-color: #0B1517; color: #F3F4F6; }
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    .glow-green { box-shadow: 0 0 28px rgba(59, 229, 210, 0.22); }
+    .glow-cyan { box-shadow: 0 0 28px rgba(10, 186, 181, 0.18); }
     .grid-bg {
-      background-image: radial-gradient(rgba(0, 229, 255, 0.12) 1px, transparent 1px);
+      background-image: radial-gradient(rgba(10, 186, 181, 0.12) 1px, transparent 1px);
       background-size: 28px 28px;
     }
 
     /* Native <dialog> Privacy Modal */
     dialog.privacy-dialog {
-      background: #0F1623;
+      background: #0A2C2E;
       color: #F3F4F6;
-      border: 1px solid #00E5FF;
+      border: 1px solid #0ABAB5;
       border-radius: 16px;
       max-width: 600px;
       width: calc(100% - 32px);
@@ -54,7 +56,7 @@
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.72);
     }
     dialog.privacy-dialog::backdrop {
-      background: rgba(3, 5, 8, 0.84);
+      background: rgba(11, 21, 23, 0.84);
       backdrop-filter: blur(4px);
     }
     @media (max-width: 640px) {
@@ -63,26 +65,26 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-neonGreen selection:text-void">
+<body class="antialiased selection:bg-pop selection:text-ink">
 
   <!-- Top Navigation: Balanced Left / Center / Right -->
   <header class="sticky top-0 z-50 border-b border-white/10 bg-void/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:px-6 sm:py-4">
-      <a href="https://emrverify.com" class="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#4E6C7A] bg-surface px-2.5 py-1.5 font-mono text-[11px] font-semibold text-electricCyan transition hover:border-electricCyan sm:px-3 sm:text-xs">
+      <a href="https://emrverify.com" class="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#0ABAB5] bg-surface px-2.5 py-1.5 font-mono text-[11px] font-semibold text-accent transition hover:border-accent sm:px-3 sm:text-xs">
         ← EMRVerify.com
       </a>
 
       <a href="#" class="flex items-center md:ml-3 md:mr-auto">
-        <span class="text-base font-extrabold tracking-tight text-white sm:text-lg">EMT<span class="text-neonGreen">Verify</span></span>
+        <span class="text-base font-extrabold tracking-tight text-white sm:text-lg">EMT<span class="text-pop">Verify</span></span>
       </a>
 
       <nav class="hidden items-center gap-7 text-sm font-medium text-gray-300 md:flex md:mr-6">
-        <a href="#steps" class="transition hover:text-electricCyan">How It Works</a>
-        <a href="#modules" class="transition hover:text-electricCyan">9 Checks</a>
-        <a href="#estimator" class="transition hover:text-electricCyan">Bill Check</a>
+        <a href="#steps" class="transition hover:text-accent">How It Works</a>
+        <a href="#modules" class="transition hover:text-accent">9 Checks</a>
+        <a href="#estimator" class="transition hover:text-accent">Bill Check</a>
       </nav>
 
-      <a href="#waitlist" class="shrink-0 rounded-lg bg-neonGreen px-3 py-1.5 text-xs font-bold text-void transition hover:brightness-110 sm:px-4 sm:py-2 sm:text-sm">
+      <a href="#waitlist" class="shrink-0 rounded-lg bg-pop px-3 py-1.5 text-xs font-bold text-ink transition hover:brightness-110 sm:px-4 sm:py-2 sm:text-sm">
         Audit a Bill
       </a>
     </div>
@@ -92,30 +94,30 @@
   <section class="relative overflow-hidden border-b border-white/10 grid-bg">
     <div class="mx-auto max-w-6xl px-5 pt-7 pb-14 sm:px-6 sm:py-20 md:py-24">
       <div class="flex flex-wrap items-center gap-2">
-        <span class="rounded-full border border-neonGreen/40 bg-neonGreen/10 px-3 py-1 font-mono text-xs font-semibold text-neonGreen">
+        <span class="rounded-full border border-pop/40 bg-pop/10 px-3 py-1 font-mono text-xs font-semibold text-pop">
           A Module of EMRVerify
         </span>
         <span class="rounded-full border border-white/15 bg-surface px-3 py-1 font-mono text-xs text-gray-300">
           Patent Pending · 64/135,093 &amp; 64/126,699
         </span>
-        <span class="rounded-full border border-electricCyan/30 bg-electricCyan/10 px-3 py-1 font-mono text-xs text-electricCyan">
-          Patient-Facing · No Federal Protection
+        <span class="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-xs text-accent">
+          Patient-Facing · Not in the No Surprises Act
         </span>
       </div>
 
       <h1 class="mt-4 max-w-4xl text-4xl font-extrabold tracking-tight text-white sm:mt-6 sm:text-6xl leading-[1.08]">
-        The Bill Nobody <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonGreen to-electricCyan">Protects You From.</span>
+        The Bill Nobody <span class="text-transparent bg-clip-text bg-gradient-to-r from-pop to-accent">Protects You From.</span>
       </h1>
 
       <p class="mt-4 max-w-2xl text-base text-gray-300 leading-relaxed sm:mt-6 sm:text-lg">
-        Congress passed the No Surprises Act—then left ground ambulances out. Ground ambulance claims run on their own <span class="font-mono text-white">HCPCS A0-series</span> code set and CMS mileage rules. <strong class="text-white">EMTVerify</strong> audits every line item and generates a cited dispute letter.
+        Congress passed the No Surprises Act—then left ground ambulances out. Ground ambulance claims run on their own <span class="font-mono text-white">HCPCS A0-series</span> code set and CMS mileage rules. <strong class="text-white">EMTVerify</strong> checks your bill against the run report and the billing rules. Full bill reviews and cited dispute letters are in beta.
       </p>
 
       <div class="mt-6 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-4">
-        <a href="#estimator" class="w-full text-center rounded-xl bg-neonGreen px-6 py-3.5 text-sm font-extrabold text-void glow-green transition hover:brightness-110 sm:w-auto">
+        <a href="#estimator" class="w-full text-center rounded-xl bg-pop px-6 py-3.5 text-sm font-extrabold text-ink glow-green transition hover:brightness-110 sm:w-auto">
           Check Your Ambulance Bill →
         </a>
-        <a href="https://emrverify.com" class="w-full text-center rounded-xl border border-[#4E6C7A] bg-surface px-6 py-3.5 text-sm font-semibold text-white transition hover:border-electricCyan hover:text-electricCyan sm:w-auto">
+        <a href="https://emrverify.com" class="w-full text-center rounded-xl border border-[#0ABAB5] bg-surface px-6 py-3.5 text-sm font-semibold text-white transition hover:border-accent hover:text-accent sm:w-auto">
           Got a Regular Medical Bill? Go to EMRVerify.com →
         </a>
       </div>
@@ -123,20 +125,20 @@
       <!-- 4 Key Stats -->
       <div class="mt-10 grid grid-cols-1 gap-4 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
         <div class="rounded-xl border border-white/10 bg-surface/90 p-5">
-          <p class="font-mono text-2xl font-bold text-neonGreen">3M</p>
+          <p class="font-mono text-2xl font-bold text-pop">3M</p>
           <p class="mt-1 text-xs text-gray-400">Privately insured people transported by ground ambulance in emergencies each year with zero provider choice.</p>
         </div>
         <div class="rounded-xl border border-white/10 bg-surface/90 p-5">
-          <p class="font-mono text-2xl font-bold text-electricCyan">1 in 4</p>
-          <p class="mt-1 text-xs text-gray-400">Emergency ground trips may result in a surprise out-of-network balance bill ($1,141–$3,166+ average).</p>
+          <p class="font-mono text-2xl font-bold text-accent">About half</p>
+          <p class="mt-1 text-xs text-gray-400">Of insured patients’ emergency ambulance rides carry a risk of a surprise out-of-network bill. Source: U.S. PIRG Education Fund.</p>
         </div>
         <div class="rounded-xl border border-white/10 bg-surface/90 p-5">
-          <p class="font-mono text-2xl font-bold text-tiffany">22–23 States</p>
-          <p class="mt-1 text-xs text-gray-400">Have passed state ground ambulance protections. Texas and the rest have none.</p>
+          <p class="font-mono text-2xl font-bold text-pop">22 States</p>
+          <p class="mt-1 text-xs text-gray-400">Limit surprise ground ambulance bills, for state-regulated health plans only. Texas is one: its ban runs through August 2027.</p>
         </div>
         <div class="rounded-xl border border-white/10 bg-surface/90 p-5">
-          <p class="font-mono text-2xl font-bold text-white">$0</p>
-          <p class="mt-1 text-xs text-gray-400">Specialized consumer tools auditing ground ambulance bills today—until EMTVerify.</p>
+          <p class="font-mono text-2xl font-bold text-white">9 checks</p>
+          <p class="mt-1 text-xs text-gray-400">Rule-based, for ground ambulance bills. A person signs off before any dispute letter goes out.</p>
         </div>
       </div>
     </div>
@@ -146,77 +148,98 @@
   <section id="steps" class="mx-auto max-w-6xl px-5 py-16 border-b border-white/10 sm:px-6 sm:py-20">
     <div class="grid gap-12 lg:grid-cols-2 lg:items-start">
       <div>
-        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-electricCyan">01 — Bill In. Letter Out.</span>
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">01 — How the Beta Works</span>
         <h2 class="mt-3 text-3xl font-extrabold text-white sm:text-4xl">Six Steps. You Never Have to Learn a Code.</h2>
         <div class="mt-8 space-y-4 text-sm">
           <div class="rounded-xl border border-white/10 bg-surface p-4">
-            <span class="font-mono text-xs font-bold text-neonGreen">STEP 1 · UPLOAD THE AMBULANCE BILL</span>
+            <span class="font-mono text-xs font-bold text-pop">STEP 1 · UPLOAD THE AMBULANCE BILL</span>
             <p class="mt-1 text-gray-300">Photo or PDF of the bill, the EOB, or the statement from the transport company.</p>
           </div>
           <div class="rounded-xl border border-white/10 bg-surface p-4">
-            <span class="font-mono text-xs font-bold text-electricCyan">STEP 2 · READ AND EXTRACT</span>
+            <span class="font-mono text-xs font-bold text-accent">STEP 2 · READ AND EXTRACT</span>
             <p class="mt-1 text-gray-300">Base rate code, mileage units, origin/destination modifiers, supplies, and charges are pulled into a structured claim.</p>
           </div>
           <div class="rounded-xl border border-white/10 bg-surface p-4">
-            <span class="font-mono text-xs font-bold text-tiffany">STEP 3 · REQUEST THE RUN REPORT</span>
+            <span class="font-mono text-xs font-bold text-pop">STEP 3 · REQUEST THE RUN REPORT</span>
             <p class="mt-1 text-gray-300">Level of service can't be verified without the PCR. If missing, a records request letter is generated citing <span class="font-mono text-white">45 CFR § 164.524</span>.</p>
           </div>
           <div class="rounded-xl border border-white/10 bg-surface p-4">
-            <span class="font-mono text-xs font-bold text-neonGreen">STEP 4–6 · AUDIT, CITE &amp; SEND</span>
+            <span class="font-mono text-xs font-bold text-pop">STEP 4–6 · AUDIT, CITE &amp; SEND</span>
             <p class="mt-1 text-gray-300">Every line runs through 9 ambulance detection modules, producing a plain-English summary and ready-to-send dispute letter.</p>
           </div>
         </div>
       </div>
 
-      <!-- Interactive Estimator Widget -->
-      <div id="estimator" class="rounded-2xl border border-electricCyan/30 bg-card p-6 sm:p-8 glow-cyan">
-        <div class="flex items-center justify-between border-b border-white/10 pb-4">
-          <div>
-            <h3 class="text-lg font-bold text-white">Quick Ambulance Bill Flag Check</h3>
-            <p class="text-xs text-gray-400">Benchmark HCPCS A0-series &amp; loaded mileage (A0425)</p>
-          </div>
-          <span class="rounded bg-neonGreen/15 px-2.5 py-1 font-mono text-xs font-semibold text-neonGreen">LIVE CHECK</span>
+      <!-- Ambulance bill check -->
+      <div id="estimator" class="rounded-2xl border border-accent/30 bg-card p-6 sm:p-8 glow-cyan">
+        <div class="border-b border-white/10 pb-4">
+          <h3 class="text-lg font-bold text-white">Quick Ambulance Bill Check</h3>
+          <p class="text-xs text-gray-300">Compares the bill with the run report. Nothing you enter leaves your browser.</p>
         </div>
 
-        <form id="auditForm" class="mt-6 space-y-4">
+        <form id="auditForm" class="mt-6 space-y-4" novalidate>
           <div>
-            <label for="serviceLevel" class="block text-xs font-semibold uppercase tracking-wider text-gray-300">Transport Level Billed</label>
-            <select id="serviceLevel" class="mt-1.5 w-full rounded-lg border border-[#4E6C7A] bg-void px-3.5 py-2.5 text-sm text-white focus:border-neonGreen focus:outline-none">
-              <option value="bls">BLS Emergency (HCPCS A0429) — ~$650–$1,100 benchmark</option>
-              <option value="als1" selected>ALS1 Emergency (HCPCS A0427) — ~$950–$1,550 benchmark</option>
-              <option value="als2">ALS2 Specialty/Critical (HCPCS A0433) — ~$1,350–$2,100 benchmark</option>
+            <label for="payer" class="block text-xs font-semibold uppercase tracking-wider text-gray-300">Who covers you</label>
+            <select id="payer" class="mt-1.5 w-full rounded-lg border border-[#0ABAB5] bg-void px-3.5 py-2.5 text-sm text-white focus:border-pop focus:outline-none">
+              <option value="private">Private or job-based plan</option>
+              <option value="medicare">Original Medicare</option>
+              <option value="medicare_advantage">Medicare Advantage</option>
+              <option value="uninsured">No insurance</option>
+            </select>
+          </div>
+          <div>
+            <label for="serviceLevel" class="block text-xs font-semibold uppercase tracking-wider text-gray-300">Level billed</label>
+            <select id="serviceLevel" class="mt-1.5 w-full rounded-lg border border-[#0ABAB5] bg-void px-3.5 py-2.5 text-sm text-white focus:border-pop focus:outline-none">
+              <option value="A0429">A0429 · Basic, emergency (BLS)</option>
+              <option value="A0428">A0428 · Basic, non-emergency (BLS)</option>
+              <option value="A0427">A0427 · Advanced 1, emergency (ALS1)</option>
+              <option value="A0426">A0426 · Advanced 1, non-emergency (ALS1)</option>
+              <option value="A0433">A0433 · Advanced 2 (ALS2)</option>
+              <option value="A0434">A0434 · Specialty care transport</option>
+            </select>
+          </div>
+          <div>
+            <label for="care" class="block text-xs font-semibold uppercase tracking-wider text-gray-300">Care shown in the run report</label>
+            <select id="care" class="mt-1.5 w-full rounded-lg border border-[#0ABAB5] bg-void px-3.5 py-2.5 text-sm text-white focus:border-pop focus:outline-none">
+              <option value="none">I don’t have the run report yet</option>
+              <option value="bls">Basic care only (oxygen, vital signs, splint)</option>
+              <option value="assess">Basic care plus an ALS assessment</option>
+              <option value="als">IV, heart monitor, or 1–2 IV medications</option>
+              <option value="als2">3+ IV medications, intubation, or manual shock</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="miles" class="block text-xs font-semibold uppercase tracking-wider text-gray-300">Miles billed</label>
+              <input id="miles" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 8.3" class="mt-1.5 w-full rounded-lg border border-[#0ABAB5] bg-void px-3.5 py-2.5 text-sm text-white focus:border-pop focus:outline-none font-mono" />
+            </div>
+            <div>
+              <label for="realMiles" class="block text-xs font-semibold uppercase tracking-wider text-gray-300">Real miles</label>
+              <input id="realMiles" type="text" inputmode="decimal" autocomplete="off" placeholder="if known" class="mt-1.5 w-full rounded-lg border border-[#0ABAB5] bg-void px-3.5 py-2.5 text-sm text-white focus:border-pop focus:outline-none font-mono" />
+            </div>
+          </div>
+          <div>
+            <label for="milesFrom" class="block text-xs font-semibold uppercase tracking-wider text-gray-300">Real miles came from</label>
+            <select id="milesFrom" class="mt-1.5 w-full rounded-lg border border-[#0ABAB5] bg-void px-3.5 py-2.5 text-sm text-white focus:border-pop focus:outline-none">
+              <option value="map">A map app</option>
+              <option value="report">The run report</option>
             </select>
           </div>
 
-          <div class="grid grid-cols-2 gap-4">
-            <div>
-              <label for="billedAmount" class="block text-xs font-semibold uppercase tracking-wider text-gray-300">Total Billed ($)</label>
-              <input id="billedAmount" type="number" value="2450" min="100" step="50" class="mt-1.5 w-full rounded-lg border border-[#4E6C7A] bg-void px-3.5 py-2.5 font-mono text-sm text-white focus:border-neonGreen focus:outline-none" />
-            </div>
-            <div>
-              <label for="miles" class="block text-xs font-semibold uppercase tracking-wider text-gray-300">Loaded Miles (A0425)</label>
-              <input id="miles" type="number" value="8" min="1" max="200" class="mt-1.5 w-full rounded-lg border border-[#4E6C7A] bg-void px-3.5 py-2.5 font-mono text-sm text-white focus:border-neonGreen focus:outline-none" />
-            </div>
+          <div class="flex items-start gap-2.5 pt-1">
+            <input id="extras" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-[#0ABAB5] bg-void text-pop focus:ring-pop" />
+            <label for="extras" class="text-xs text-gray-300">Oxygen, supplies or drugs are billed on separate lines</label>
           </div>
 
-          <div class="flex items-center gap-2.5 pt-1">
-            <input id="outOfNetwork" type="checkbox" checked class="h-4 w-4 rounded border-[#4E6C7A] bg-void text-neonGreen focus:ring-neonGreen" />
-            <label for="outOfNetwork" class="text-xs text-gray-300">911 emergency dispatch / Out-of-network balance bill</label>
-          </div>
-
-          <button type="submit" class="w-full rounded-xl bg-electricCyan py-3 text-sm font-extrabold text-void transition hover:brightness-110">
-            Calculate Potential Overcharge
+          <button type="submit" class="w-full rounded-xl bg-pop py-3 text-sm font-extrabold text-ink transition hover:brightness-110">
+            Check This Bill
           </button>
         </form>
 
-        <div id="auditResult" class="mt-5 rounded-xl border border-neonGreen/30 bg-void/90 p-4">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase text-gray-400">Estimated Variance Flag</span>
-            <span id="varianceBadge" class="font-mono text-sm font-bold text-neonGreen">+$1,070 Above Benchmark</span>
-          </div>
-          <p id="varianceDetail" class="mt-2 text-xs text-gray-300 leading-relaxed">
-            High likelihood of balance-billing markup or unbundled ancillary charges. Request your itemized run report (PCR) under 45 CFR § 164.524 before paying.
-          </p>
+        <div id="auditResult" aria-live="polite" class="mt-5 rounded-xl border border-white/15 bg-void/90 p-4">
+          <p id="resultTitle" class="text-sm font-bold text-white">Fill in the bill and tap Check This Bill.</p>
+          <ul id="resultList" class="mt-2 space-y-2 text-xs leading-relaxed text-gray-300"></ul>
+          <p class="mt-3 text-xs text-gray-400">This checks billing rules, not whether the price is fair. A person should review it before anything is sent.</p>
         </div>
       </div>
     </div>
@@ -224,44 +247,44 @@
 
   <!-- The 9 Detection Modules -->
   <section id="modules" class="mx-auto max-w-6xl px-5 py-16 border-b border-white/10 sm:px-6 sm:py-20">
-    <span class="font-mono text-xs font-semibold uppercase tracking-widest text-neonGreen">02 — The Detection Layer</span>
+    <span class="font-mono text-xs font-semibold uppercase tracking-widest text-pop">02 — The Detection Layer</span>
     <h2 class="mt-3 text-3xl font-extrabold text-white sm:text-4xl">Nine Checks Mapped to Ambulance Billing Errors</h2>
 
     <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       <div class="rounded-xl border border-white/10 bg-surface p-5">
-        <span class="font-mono text-xs font-bold text-neonGreen">UPCODE · HCPCS A0-series</span>
+        <span class="font-mono text-xs font-bold text-pop">UPCODE · HCPCS A0-series</span>
         <p class="mt-2 text-sm text-gray-300">Basic life support (BLS) transport billed at an advanced life support (ALS) rate.</p>
       </div>
       <div class="rounded-xl border border-white/10 bg-surface p-5">
-        <span class="font-mono text-xs font-bold text-electricCyan">MILEAGE · A0425 units</span>
+        <span class="font-mono text-xs font-bold text-accent">MILEAGE · A0425 units</span>
         <p class="mt-2 text-sm text-gray-300">Loaded miles billed exceed the actual point-to-point distance to the hospital.</p>
       </div>
       <div class="rounded-xl border border-white/10 bg-surface p-5">
-        <span class="font-mono text-xs font-bold text-tiffany">LOS · Run report vs. bill</span>
+        <span class="font-mono text-xs font-bold text-pop">LOS · Run report vs. bill</span>
         <p class="mt-2 text-sm text-gray-300">Level of service not supported by what the Patient Care Report (PCR) documents.</p>
       </div>
       <div class="rounded-xl border border-white/10 bg-surface p-5">
-        <span class="font-mono text-xs font-bold text-neonGreen">SUPPLIES · Supply line items</span>
+        <span class="font-mono text-xs font-bold text-pop">SUPPLIES · Supply line items</span>
         <p class="mt-2 text-sm text-gray-300">Items billed separately that are already bundled into the base transport rate.</p>
       </div>
       <div class="rounded-xl border border-white/10 bg-surface p-5">
-        <span class="font-mono text-xs font-bold text-electricCyan">GEO · ZIP designation</span>
+        <span class="font-mono text-xs font-bold text-accent">GEO · ZIP designation</span>
         <p class="mt-2 text-sm text-gray-300">Rural or super-rural mileage bonus improperly applied to an urban trip.</p>
       </div>
       <div class="rounded-xl border border-white/10 bg-surface p-5">
-        <span class="font-mono text-xs font-bold text-tiffany">MODIFIER · Modifier pairs</span>
+        <span class="font-mono text-xs font-bold text-pop">MODIFIER · Modifier pairs</span>
         <p class="mt-2 text-sm text-gray-300">Origin/destination modifier used to bypass a payer coverage edit.</p>
       </div>
       <div class="rounded-xl border border-white/10 bg-surface p-5">
-        <span class="font-mono text-xs font-bold text-neonGreen">DUPLICATE · Claim lines</span>
+        <span class="font-mono text-xs font-bold text-pop">DUPLICATE · Claim lines</span>
         <p class="mt-2 text-sm text-gray-300">The same transport billed twice across primary/secondary statements.</p>
       </div>
       <div class="rounded-xl border border-white/10 bg-surface p-5">
-        <span class="font-mono text-xs font-bold text-electricCyan">INVALID · HCPCS</span>
+        <span class="font-mono text-xs font-bold text-accent">INVALID · HCPCS</span>
         <p class="mt-2 text-sm text-gray-300">Code billed doesn't exist or doesn't apply to ground ambulance transport.</p>
       </div>
       <div class="rounded-xl border border-white/10 bg-surface p-5">
-        <span class="font-mono text-xs font-bold text-tiffany">DOC-GAP · Records request</span>
+        <span class="font-mono text-xs font-bold text-pop">DOC-GAP · Records request</span>
         <p class="mt-2 text-sm text-gray-300">No run report on file to substantiate the billed level of care.</p>
       </div>
     </div>
@@ -269,30 +292,30 @@
 
   <!-- Early Access Form -->
   <section id="waitlist" class="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20">
-    <div class="rounded-2xl border border-neonGreen/30 bg-gradient-to-br from-surface via-card to-void p-7 sm:p-12">
+    <div class="rounded-2xl border border-pop/30 bg-gradient-to-br from-surface via-card to-void p-7 sm:p-12">
       <div class="grid gap-8 lg:grid-cols-3 lg:items-center">
         <div class="lg:col-span-2">
-          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-neonGreen">EMTVerify · Add-On Module</span>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-pop">EMTVerify · Add-On Module</span>
           <h2 class="mt-3 text-2xl font-extrabold text-white sm:text-3xl">Join the Ground Ambulance Audit Beta</h2>
           <p class="mt-3 text-sm text-gray-300 leading-relaxed">
-            Built on the same patent-pending rules engine as <a href="https://emrverify.com" class="text-electricCyan underline">EMRVerify.com</a>. Submit your email to get early access when the ground ambulance audit module opens.
+            Built on the same patent-pending rules engine as <a href="https://emrverify.com" class="text-accent underline">EMRVerify.com</a>. Submit your email to get early access when the ground ambulance audit module opens.
           </p>
         </div>
 
-        <form id="waitlistForm" name="emtverify-early-access" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="space-y-3 rounded-xl border border-[#4E6C7A]/60 bg-void/90 p-5">
+        <form id="waitlistForm" name="emtverify-early-access" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="space-y-3 rounded-xl border border-[#0ABAB5]/60 bg-void/90 p-5">
           <input type="hidden" name="form-name" value="emtverify-early-access" />
           <p class="hidden">
             <label>Don’t fill this out: <input name="bot-field" /></label>
           </p>
           <p class="text-sm font-bold text-white">Request Early Access</p>
-          <input id="waitlistEmail" type="email" name="email" required aria-label="Email address" placeholder="you@domain.com" class="w-full rounded-lg border border-[#4E6C7A] bg-surface px-3.5 py-2.5 text-sm text-white placeholder-gray-400 focus:border-neonGreen focus:outline-none" />
-          <button id="waitlistBtn" type="submit" class="w-full rounded-lg bg-neonGreen py-2.5 text-sm font-extrabold text-void transition hover:brightness-110">
+          <input id="waitlistEmail" type="email" name="email" required aria-label="Email address" placeholder="you@domain.com" class="w-full rounded-lg border border-[#0ABAB5] bg-surface px-3.5 py-2.5 text-sm text-white placeholder-gray-400 focus:border-pop focus:outline-none" />
+          <button id="waitlistBtn" type="submit" class="w-full rounded-lg bg-pop py-2.5 text-sm font-extrabold text-ink transition hover:brightness-110">
             Notify Me
           </button>
           <p class="text-[11px] leading-relaxed text-gray-400">
             Email only—do not submit bills or PHI here. Zero tracking cookies.
           </p>
-          <p id="waitlistStatus" class="hidden text-xs font-medium text-neonGreen"></p>
+          <p id="waitlistStatus" role="status" class="hidden text-xs font-medium text-pop"></p>
         </form>
       </div>
     </div>
@@ -303,31 +326,31 @@
     <div class="mx-auto flex max-w-6xl flex-col justify-between gap-6 px-5 text-xs text-gray-400 sm:flex-row sm:items-start sm:px-6">
       <div>
         <div class="leading-relaxed">
-          <strong class="text-white">EMTVerify</strong> · emtverify.com — A module of <a href="https://emrverify.com" class="text-electricCyan underline underline-offset-2 hover:text-neonGreen">EMRVerify</a> · A <a href="https://priceroyalty.io" target="_blank" rel="noopener" class="text-gray-200 underline underline-offset-2 hover:text-electricCyan">Price Royalty Publishing LLC</a> Health-Tech Initiative · Jeseka Price, Founder
+          <strong class="text-white">EMTVerify</strong> · emtverify.com — A module of <a href="https://emrverify.com" class="text-accent underline underline-offset-2 hover:text-pop">EMRVerify</a> · A <a href="https://priceroyalty.io" target="_blank" rel="noopener" class="text-gray-200 underline underline-offset-2 hover:text-accent">Price Royalty Publishing LLC</a> Health-Tech Initiative · Jeseka Price, Founder
         </div>
 
         <nav class="mt-4 flex flex-wrap items-center gap-2.5" aria-label="Price Royalty Health-Tech Ecosystem">
-          <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-electricCyan">Ecosystem</span>
-          <a href="https://emrverify.com" target="_blank" rel="noopener" class="inline-flex items-center rounded-full border border-[#4E6C7A] bg-surface px-3.5 py-2 text-xs font-semibold text-gray-100 transition hover:border-electricCyan hover:text-electricCyan focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electricCyan">EMRVerify</a>
-          <a href="https://denyverify.com" target="_blank" rel="noopener" class="inline-flex items-center rounded-full border border-[#4E6C7A] bg-surface px-3.5 py-2 text-xs font-semibold text-gray-100 transition hover:border-electricCyan hover:text-electricCyan focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electricCyan">DenyVerify</a>
-          <a href="https://denyverify.tech" target="_blank" rel="noopener" class="inline-flex items-center rounded-full border border-[#4E6C7A] bg-surface px-3.5 py-2 text-xs font-semibold text-gray-100 transition hover:border-electricCyan hover:text-electricCyan focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electricCyan">Live SNF Sandbox</a>
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent">Ecosystem</span>
+          <a href="https://emrverify.com" target="_blank" rel="noopener" class="inline-flex items-center rounded-full border border-[#0ABAB5] bg-surface px-3.5 py-2 text-xs font-semibold text-gray-100 transition hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">EMRVerify</a>
+          <a href="https://denyverify.com" target="_blank" rel="noopener" class="inline-flex items-center rounded-full border border-[#0ABAB5] bg-surface px-3.5 py-2 text-xs font-semibold text-gray-100 transition hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">DenyVerify</a>
+          <a href="https://denyverify.tech" target="_blank" rel="noopener" class="inline-flex items-center rounded-full border border-[#0ABAB5] bg-surface px-3.5 py-2 text-xs font-semibold text-gray-100 transition hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Live SNF Sandbox</a>
         </nav>
 
         <div class="mt-4 flex flex-wrap items-center gap-3 text-xs text-gray-400">
           <span>Zero analytics or tracking cookies · Beta email only</span>
-          <button type="button" id="openPrivacy" class="inline-flex items-center rounded-full border border-[#2C8594] bg-surface px-3.5 py-2 text-xs font-semibold text-electricCyan transition hover:border-electricCyan hover:bg-electricCyan/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electricCyan">
+          <button type="button" id="openPrivacy" class="inline-flex items-center rounded-full border border-[#0ABAB5] bg-surface px-3.5 py-2 text-xs font-semibold text-accent transition hover:border-accent hover:bg-accent/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
             Privacy Policy &amp; Zero-PHI Notice
           </button>
         </div>
 
-        <p class="mt-4 text-[11px] text-gray-500">
+        <p class="mt-4 text-[11px] text-gray-400">
           EMTVerify is an audit and education tool, not legal, medical, or insurance advice.
         </p>
       </div>
 
       <div class="shrink-0 sm:text-right">
-        <span class="inline-block rounded bg-gray-100 px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-void">Patent Pending</span>
-        <div class="mt-2 font-mono text-[11px] text-gray-500">
+        <span class="inline-block rounded bg-gray-100 px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-ink">Patent Pending</span>
+        <div class="mt-2 font-mono text-[11px] text-gray-400">
           U.S. Provisional Apps.<br>64/126,699 &amp; 64/135,093
         </div>
       </div>
@@ -338,64 +361,124 @@
   <dialog class="privacy-dialog" id="privacyModal" aria-labelledby="privacy-title">
     <div class="mb-4 flex items-start justify-between gap-4 border-b border-white/10 pb-3.5">
       <div>
-        <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-electricCyan">Privacy &amp; Data Handling</p>
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-accent">Privacy &amp; Data Handling</p>
         <h2 id="privacy-title" class="mt-1 text-xl font-bold text-white">Privacy Policy &amp; Zero-PHI Notice</h2>
       </div>
-      <button type="button" id="closePrivacy" aria-label="Close privacy policy" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#4E6C7A] text-xl leading-none text-gray-200 transition hover:border-electricCyan hover:text-electricCyan focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electricCyan">&times;</button>
+      <button type="button" id="closePrivacy" aria-label="Close privacy policy" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#0ABAB5] text-xl leading-none text-gray-200 transition hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">&times;</button>
     </div>
 
     <div class="space-y-3 text-sm leading-relaxed text-gray-300">
       <p><strong class="text-white">Effective Date:</strong> December 2026 · Operated by <strong class="text-white">Price Royalty Publishing LLC</strong> (d/b/a EMTVerify &amp; EMRVerify, Houston, Texas).</p>
 
       <div>
-        <h3 class="text-sm font-bold text-electricCyan">1. Zero Analytics, Pixels, or Tracking Cookies</h3>
-        <p class="mt-1">This website does not run Google Analytics, advertising pixels, behavioral trackers, or third-party marketing cookies. The Quick Ambulance Bill Flag Check runs privately in your browser and never transmits or stores your inputs.</p>
+        <h3 class="text-sm font-bold text-accent">1. Zero Analytics, Pixels, or Tracking Cookies</h3>
+        <p class="mt-1">This website does not run Google Analytics, advertising pixels, behavioral trackers, or third-party marketing cookies. The Quick Ambulance Bill Check runs privately in your browser and never transmits or stores your inputs.</p>
       </div>
 
       <div>
-        <h3 class="text-sm font-bold text-electricCyan">2. Voluntary Beta Waitlist Email Only</h3>
+        <h3 class="text-sm font-bold text-accent">2. Voluntary Beta Waitlist Email Only</h3>
         <p class="mt-1">When you join the early-access waitlist (processed via Netlify Forms) or email us directly, we collect only the email address you voluntarily provide. We use it strictly to notify you when the EMTVerify beta opens and never sell, rent, or share it with marketers or data brokers.</p>
       </div>
 
       <div>
-        <h3 class="text-sm font-bold text-electricCyan">3. Strict Zero-PHI Notice (Public Site)</h3>
+        <h3 class="text-sm font-bold text-accent">3. Strict Zero-PHI Notice (Public Site)</h3>
         <p class="mt-1">Do not submit patient names, dates of birth, ambulance bills, Patient Care Reports (PCRs), or any Protected Health Information (PHI) through this website or standard email. Audit document uploads occur only inside the dedicated secure beta workflow once launched.</p>
       </div>
 
       <div>
-        <h3 class="text-sm font-bold text-electricCyan">4. Hosting &amp; Deletion Requests</h3>
-        <p class="mt-1">This site is delivered over HTTPS via Netlify. To unsubscribe or request immediate deletion of your email address, contact <a href="mailto:jeseka@emrverify.com" class="text-electricCyan underline">jeseka@emrverify.com</a>.</p>
+        <h3 class="text-sm font-bold text-accent">4. Hosting &amp; Deletion Requests</h3>
+        <p class="mt-1">This site is delivered over HTTPS via Netlify. To unsubscribe or request immediate deletion of your email address, contact <a href="mailto:jeseka@emrverify.com" class="text-accent underline">jeseka@emrverify.com</a>.</p>
       </div>
     </div>
   </dialog>
 
   <script>
-    // 1. Interactive Bill Flag Calculator
-    const form = document.getElementById('auditForm');
-    const badge = document.getElementById('varianceBadge');
-    const detail = document.getElementById('varianceDetail');
-    const baseRates = { bls: 820, als1: 1220, als2: 1700 };
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const level = document.getElementById('serviceLevel').value;
-      const billed = parseFloat(document.getElementById('billedAmount').value) || 0;
-      const miles = parseFloat(document.getElementById('miles').value) || 0;
-      const oon = document.getElementById('outOfNetwork').checked;
-      const benchmark = baseRates[level] + (miles * 20);
-      const diff = Math.round(billed - benchmark);
-
-      if (diff > 150) {
-        badge.textContent = `+$${diff.toLocaleString()} Above Benchmark`;
-        badge.className = 'font-mono text-sm font-bold text-neonGreen';
-        detail.textContent = oon
-          ? 'High likelihood of out-of-network balance-billing markup or level-of-service upcoding. Request your itemized Patient Care Report (PCR) under 45 CFR § 164.524.'
-          : 'Statement exceeds typical regional Medicare/commercial benchmarks for this HCPCS level and mileage.';
-      } else {
-        badge.textContent = 'Within Expected Range';
-        badge.className = 'font-mono text-sm font-bold text-electricCyan';
-        detail.textContent = 'Total charge aligns closely with standard regional transport benchmarks, though line-item supply unbundling can still be verified via PCR review.';
+    // 1. Ambulance bill check. Unknown always means "ask", never "fine".
+    const NAMES = { A0426: 'ALS1', A0427: 'ALS1', A0428: 'BLS', A0429: 'BLS', A0433: 'ALS2', A0434: 'Specialty care' };
+    const readMiles = (t) => {
+      const v = String(t ?? '').trim();
+      if (!v) return null;
+      return /^\d{1,4}(\.\d{1,3})?$/.test(v) && Number(v) > 0 ? Math.round(Number(v) * 1000) : NaN; // thousandths of a mile
+    };
+    function checkBill({ payer, code, care, miles, real, from, extras }) {
+      const out = [];
+      const add = (check, status, text) => out.push({ check, status, text });
+      const billed = readMiles(miles), actual = readMiles(real);
+      if (!NAMES[code]) return { result: 'ERROR', findings: [{ check: 'INPUT', status: 'ERROR', text: 'Pick the level billed.' }] };
+      if (billed === null || Number.isNaN(billed) || Number.isNaN(actual)) {
+        return { result: 'ERROR', findings: [{ check: 'INPUT', status: 'ERROR', text: 'Enter miles as a number above zero, like 8.3. Leave real miles empty if you don’t know them.' }] };
       }
+      // Level of service
+      if (care === 'none') {
+        add('LEVEL', 'ASK', 'The run report is what proves the level billed. Request it before you pay (45 CFR § 164.524).');
+      } else if (code === 'A0434') {
+        add('LEVEL', 'ASK', 'Specialty care transport is only for facility-to-facility trips that need specialty staff. Ask for proof of both.');
+      } else if (code === 'A0433') {
+        care === 'als2' ? add('LEVEL', 'OK', 'The care you picked supports ALS2.')
+          : add('LEVEL', 'DISPUTE', 'ALS2 needs three IV medications or a listed advanced procedure (42 CFR § 414.605). The care you picked shows neither.');
+      } else if (code === 'A0427' || code === 'A0426') {
+        if (care === 'als' || care === 'als2') add('LEVEL', 'OK', 'The care you picked supports ALS1.');
+        else if (care === 'assess' && code === 'A0427') add('LEVEL', 'OK', 'On an emergency call, an ALS assessment can support ALS1.');
+        else if (care === 'bls' && code === 'A0427') add('LEVEL', 'DISPUTE', 'ALS1 was billed, but the care you picked is basic with no ALS assessment (42 CFR § 414.605).');
+        else add('LEVEL', 'DISPUTE', 'Non-emergency ALS1 needs advanced care. The care you picked does not show it (42 CFR § 414.605).');
+      } else {
+        add('LEVEL', 'OK', 'Basic level was billed.');
+      }
+      if ((code === 'A0427' || code === 'A0429')) {
+        add('EMERGENCY', 'ASK', 'An emergency code needs an immediate response to a 911-type call. Check that the run report shows one.');
+      }
+      // Mileage
+      const show = (n) => String(n / 1000);
+      if (actual === null) {
+        add('MILEAGE', 'ASK', `${show(billed)} miles billed with nothing to check them against. Ask for the odometer readings.`);
+      } else if (from === 'report') {
+        const step = actual <= 100000 ? 100 : 1000;
+        const top = Math.ceil(actual / step) * step;
+        if (billed <= top) add('MILEAGE', 'OK', `The run report supports up to ${show(top)} miles.`);
+        else if (payer !== 'medicare' && billed === Math.ceil(actual / 1000) * 1000) add('MILEAGE', 'ASK', 'The miles look rounded up to a whole mile. Ask your plan for its rounding rule.');
+        else add('MILEAGE', 'DISPUTE', `${show(billed)} miles billed, but the run report supports ${show(top)}.`);
+      } else {
+        const far = billed * 10 > actual * 11;
+        add('MILEAGE', 'ASK', `${show(billed)} miles billed; the map shows about ${show(actual)}. ${far ? 'That gap needs an explanation. ' : ''}Ask for the odometer readings.`);
+      }
+      // Extras
+      if (extras) {
+        payer === 'medicare'
+          ? add('SUPPLIES', 'DISPUTE', 'Medicare’s base rate already includes oxygen, supplies and drugs.')
+          : add('SUPPLIES', 'ASK', 'Ask your plan whether its contract allows separate supply charges.');
+      }
+      if (payer === 'medicare') add('BALANCE', 'ASK', 'Ambulance companies must accept Medicare’s allowed amount. You owe only your deductible and coinsurance (42 CFR § 414.610(b)). Compare the bill with your Medicare notice.');
+      const has = (x) => out.some((f) => f.status === x);
+      return { result: has('DISPUTE') ? 'DISPUTE' : has('ASK') ? 'ASK' : 'OK', findings: out };
+    }
+
+    const el = (id) => document.getElementById(id);
+    const LOOK = {
+      DISPUTE: ['Worth disputing', 'text-amber', 'border-amber'],
+      ASK: ['Ask before you pay', 'text-pop', 'border-pop'],
+      OK: ['No billing-rule problem found', 'text-white', 'border-white/40'],
+      ERROR: ['Check what you entered', 'text-amber', 'border-amber'],
+    };
+    const TAG = { DISPUTE: 'Dispute', ASK: 'Ask', OK: 'Matches', ERROR: 'Fix' };
+    el('auditForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const r = checkBill({
+        payer: el('payer').value, code: el('serviceLevel').value, care: el('care').value,
+        miles: el('miles').value, real: el('realMiles').value, from: el('milesFrom').value, extras: el('extras').checked,
+      });
+      const [title, color, border] = LOOK[r.result];
+      el('resultTitle').textContent = title;
+      el('resultTitle').className = `text-sm font-bold ${color}`;
+      el('auditResult').className = `mt-5 rounded-xl border bg-void/90 p-4 ${border}`;
+      const order = ['ERROR', 'DISPUTE', 'ASK', 'OK'];
+      el('resultList').replaceChildren(...r.findings.slice().sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status)).map((f) => {
+        const li = document.createElement('li');
+        const tag = document.createElement('strong');
+        tag.textContent = `${TAG[f.status]}: `;
+        tag.className = LOOK[f.status][1];
+        li.append(tag, f.text);
+        return li;
+      }));
     });
 
     // 2. Netlify Forms Handler + Mailto Fallback
@@ -419,14 +502,19 @@
 
         if (response.ok) {
           waitlistStatus.textContent = '✓ You’re on the EMTVerify beta list! We’ll email you as soon as early access opens.';
-          waitlistStatus.className = 'text-xs font-medium text-neonGreen';
+          waitlistStatus.className = 'text-xs font-medium text-pop';
           waitlistForm.reset();
         } else {
           throw new Error('Form detection not enabled yet');
         }
       } catch (err) {
-        waitlistStatus.innerHTML = '✓ Beta request ready—<a href="mailto:jeseka@emrverify.com?subject=EMTVerify%20Beta%20Access&body=Please%20add%20' + encodeURIComponent(emailVal) + '%20to%20the%20EMTVerify%20beta%20list." class="underline text-neonGreen">tap here to send directly</a> (or enable Form Detection in Netlify).';
-        waitlistStatus.className = 'text-xs font-medium text-electricCyan';
+        waitlistStatus.replaceChildren('Your sign-up did not go through. Please ');
+        const mail = document.createElement('a');
+        mail.href = 'mailto:jeseka@emrverify.com?subject=' + encodeURIComponent('EMTVerify beta access') + '&body=' + encodeURIComponent(`Please add ${emailVal} to the EMTVerify beta list.`);
+        mail.className = 'underline';
+        mail.textContent = 'email us to join';
+        waitlistStatus.append(mail, ' or try again.');
+        waitlistStatus.className = 'text-xs font-medium text-amber';
       } finally {
         waitlistBtn.disabled = false;
         waitlistBtn.textContent = 'Notify Me';
