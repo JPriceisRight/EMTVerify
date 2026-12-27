@@ -220,10 +220,11 @@
             <label for="care" class="block text-xs font-semibold uppercase tracking-wider text-gray-300">Care shown in the run report</label>
             <select id="care" class="mt-1.5 w-full rounded-lg border border-[#0ABAB5] bg-void px-3.5 py-2.5 text-sm text-white focus:border-pop focus:outline-none">
               <option value="none">I don’t have the run report yet</option>
-              <option value="bls">Basic care only (oxygen, vital signs, splint)</option>
+              <option value="basic">Basic care, not sure about an ALS assessment</option>
+              <option value="bls">Basic care, and no ALS assessment was done</option>
               <option value="assess">Basic care plus an ALS assessment</option>
-              <option value="als">IV, heart monitor, or 1–2 IV medications</option>
-              <option value="als2">3+ IV medications, intubation, or manual shock</option>
+              <option value="als">IV, heart monitor, or 1–2 IV medication doses</option>
+              <option value="als2">3+ separate IV medication doses, intubation, or manual shock</option>
             </select>
           </div>
           <div class="grid grid-cols-2 gap-4">
@@ -435,10 +436,11 @@
         add('LEVEL', 'ASK', 'Specialty care transport is only for facility-to-facility trips that need specialty staff. Ask for proof of both.');
       } else if (code === 'A0433') {
         care === 'als2' ? add('LEVEL', 'OK', 'The care you picked supports ALS2.')
-          : add('LEVEL', 'DISPUTE', 'ALS2 needs three IV medications or a listed advanced procedure (42 CFR § 414.605). The care you picked shows neither.');
+          : add('LEVEL', 'DISPUTE', 'ALS2 needs three separate IV medication doses or a listed advanced procedure (42 CFR § 414.605). The care you picked shows neither.');
       } else if (code === 'A0427' || code === 'A0426') {
         if (care === 'als' || care === 'als2') add('LEVEL', 'OK', 'The care you picked supports ALS1.');
-        else if (care === 'assess' && code === 'A0427') add('LEVEL', 'OK', 'On an emergency call, an ALS assessment can support ALS1.');
+        else if (care === 'assess' && code === 'A0427') add('LEVEL', 'ASK', 'An ALS assessment can support ALS1 only if the call, as reported, needed an advanced crew. Ask for the dispatch record.');
+        else if (care === 'basic' && code === 'A0427') add('LEVEL', 'ASK', 'The care you picked is basic, but an ALS assessment could still support ALS1. Ask if one was done.');
         else if (care === 'bls' && code === 'A0427') add('LEVEL', 'DISPUTE', 'ALS1 was billed, but the care you picked is basic with no ALS assessment (42 CFR § 414.605).');
         else add('LEVEL', 'DISPUTE', 'Non-emergency ALS1 needs advanced care. The care you picked does not show it (42 CFR § 414.605).');
       } else {
@@ -455,7 +457,7 @@
         const step = actual <= 100000 ? 100 : 1000;
         const top = Math.ceil(actual / step) * step;
         if (billed <= top) add('MILEAGE', 'OK', `The run report supports up to ${show(top)} miles.`);
-        else if (payer !== 'medicare' && billed === Math.ceil(actual / 1000) * 1000) add('MILEAGE', 'ASK', 'The miles look rounded up to a whole mile. Ask your plan for its rounding rule.');
+        else if (payer !== 'medicare' && billed <= Math.ceil(actual / 1000) * 1000) add('MILEAGE', 'ASK', 'The miles were rounded up. The tenth-of-a-mile rule is Medicare\'s, so ask your plan for its rounding rule.');
         else add('MILEAGE', 'DISPUTE', `${show(billed)} miles billed, but the run report supports ${show(top)}.`);
       } else {
         const far = billed * 10 > actual * 11;
